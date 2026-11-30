@@ -11,13 +11,13 @@
 | 12V                                                                                                                       | PC2   | yes (IN8)      | yes (IN8)  | no         | no         | no         |
 | 12V_CAPS                                                                                                                  | PC3   | yes (IN9)      | yes (IN9)  | no         | no         | no         |
 | 3V6 (Diamond only)                                                                                                        | PD8   | no             | no         | no         | yes (IN12) | yes (IN12) |
-| 3V3_SSD (EV5) / 3V8 (EV1…EV4) / 3V8_LTE (Diamond)                                                                         | PD9   | no             | no         | no         | yes (IN13) | yes (IN13) |
+| 3V3_SSD (EV5) / 3V8 (EV1…EV4) / 3V3_LTE (Diamond)                                                                         | PD9   | no             | no         | no         | yes (IN13) | yes (IN13) |
 | 1V8                                                                                                                       | PD10  | no             | no         | yes (IN7)  | yes (IN7)  | yes (IN7)  |
 | 3V3                                                                                                                       | PD11  | no             | no         | yes (IN8)  | yes (IN8)  | yes (IN8)  |
 | 5V                                                                                                                        | PD12  | no             | no         | yes (IN9)  | yes (IN9)  | yes (IN9)  |
 | INA240_REF                                                                                                                | PD13  | no             | no         | yes (IN10) | yes (IN10) | yes (IN10) |
 | INA240_SIG                                                                                                                | PD14  | no             | no         | yes (IN11) | yes (IN11) | yes (IN11) |
-| 1V2 (Diamond only)                                                                                                        | PE10  | no             | no         | yes (IN14) | yes (IN14) | yes (IN14) |
+| 3V3_LDO (Diamond only)                                                                                                    | PE10  | no             | no         | yes (IN14) | yes (IN14) | yes (IN14) |
 | 2V8 (Diamond only)                                                                                                        | PE11  | no             | no         | yes (IN15) | yes (IN15) | yes (IN15) |
 | 1V8_SEC (Diamond only)                                                                                                    | PE14  | no             | no         | no         | yes (IN1)  | no         |
 | 4V7_SEC (Diamond only)                                                                                                    | PE15  | no             | no         | no         | yes (IN2)  | no         |

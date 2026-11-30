@@ -6,7 +6,7 @@ The main microcontroller in the Orb is responsible for a wide range of critical 
 functionality and reliability. Its duties encompass powering on the Orb by initiating a specific sequence for the Jetson
 and activating multiple power lines with various voltages, while simultaneously monitoring these voltages at a high
 frequency to detect any failures. It also oversees the Orb's internal temperatures, voltage levels, and
-logs any errors or warnings that occur during operation. The microcontroller and the Jetson communicate over the CAN bus
+logs any errors or warnings that occur during operation. The microcontroller and the Jetson communicate over the CAN bus.
 Optically, the Orb is an intricate device, and the microcontroller coordinates IR LED and camera
 synchronization, ensures safety, controls the liquid lens, and adjusts the mirror for optimal operation. For user
 interaction, it handles button inputs for power and starting signups and controls RGB LEDs for visual feedback.
@@ -18,10 +18,9 @@ over-the-air updates with rollback capabilities.
 
 The Orb comes in two different hardware versions. Support for both is provided in this repository:
 
-- Pearl: [Current hardware iteration of the Orb](https://github.com/worldcoin/orb-hardware), which [you can find around
+- Pearl: [Previous hardware iteration of the Orb](https://github.com/worldcoin/orb-hardware).
+- Diamond: [Current hardware iteration of the Orb](https://hub.allspice.io/WorldOrb), which [you can find around
   the world](https://worldcoin.org/find-orb).
-- Diamond: Next hardware iteration of the Orb that will be released in the future. It is currently in development
-  and might be subject to breaking changes.
 
 ## Setting Up Development Environment
 
