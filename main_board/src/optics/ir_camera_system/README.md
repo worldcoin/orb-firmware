@@ -15,7 +15,7 @@ cycle and on-time limits.
 
     Diamond Orb Channels:
         IR LEDs: 850NM_CENTER, 850NM_SIDE, 940NM_LEFT, 940NM_RIGHT, 940NM_SINGLE
-        Cameras: TOF_CAMERA, IR_EYE_CAMERA, IR_FACE_CAMERA
+        Cameras: TOF_CAMERA, IR_EYE_CAMERA
 
 ### Configuration Limits:
 
@@ -52,7 +52,10 @@ The timer structure ensures synchronization of IR LEDs and camera triggers acros
 
     Camera Trigger Timer:
         Pearl: Timer 8 - Channels 1 (TOF), 3 (IR_EYE), 4 (IR_FACE)
-        Diamond: Timer 20 - Channels 1 (TOF), 3 (IR_EYE), 4 (IR_FACE)
+        Diamond: Timer 20 - Channels 1 (TOF), 3 (IR_EYE)
+
+On Diamond, the MCU starts RGB/IR face capture with a GPIO pulse. The camera's STROBE output synchronizes
+the IR eye camera trigger and IR LED pulses.
 
 All slave timers are configured in single-shot mode, triggered by the master timer, with pulses ranging from 0us to the
 max on-time of each configuration (5000us for Pearl, 3333us for Diamond). Timers operate with a prescaler such that 1
@@ -91,8 +94,8 @@ current sources need approximately 50us to ramp up the LED current (measured 36 
             |
             |          +-------------------+
             +--------->|   Timer 8 / 20    |----> Camera Triggers
-                       | (Pearl / Diamond) |      Channels          1     3             4
-                       +-------------------+       (Pearl/Diamond: TOF, IR_EYE, IR_FACE (pearl only))
+                       | (Pearl / Diamond) |      Pearl:   1 (TOF), 3 (IR_EYE), 4 (IR_FACE)
+                       +-------------------+      Diamond: 1 (TOF), 3 (IR_EYE)
 
 ### Timer cycle procedure
 
