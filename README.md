@@ -101,12 +101,12 @@ is automatically set up when you enter the workspace directory.
 #### Native (Manual Setup)
 
 These instructions are mainly just an adaptation of the instructions in
-the [Zephyr getting started guide](https://docs.zephyrproject.org/latest/getting_started/index.html).
+the [Zephyr getting started guide](https://docs.zephyrproject.org/latest/develop/getting_started/index.html).
 
 7. Install the dependencies. Two ways:
 
    - Follow instructions in this section
-     for [installing dependencies](https://docs.zephyrproject.org/latest/getting_started/index.html#install-dependencies).
+     for [installing dependencies](https://docs.zephyrproject.org/latest/develop/getting_started/index.html#install-dependencies).
      - Then:
        ```shell
        pip3 install -r "$WEST_TOPDIR"/zephyr/scripts/requirements.txt
