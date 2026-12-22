@@ -195,7 +195,7 @@ heartbeat_timeout_handler(void)
         kMfltRebootReason_HeartbeatFromJetsonTimeout);
 #endif
 
-    // Startup can clear the reboot flag during the shutdown delay.
+    // On a heartbeat timeout always reboot the jetson
     int ret = backup_regs_write_byte(REBOOT_FLAG_OFFSET_BYTE, REBOOT_INSTABOOT);
     ASSERT_SOFT(ret);
     NVIC_SystemReset();
