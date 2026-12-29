@@ -114,8 +114,16 @@ jetson_to_mcu_rx_thread()
                 // we will not exit until all the bytes are received or timeout
                 do {
                     // get new block (BS)
+                    // the ISO-TP stack signals an aborted reception only to a
+                    // thread that is already waiting: wake up periodically to
+                    // get an error reported while this thread was busy with
+                    // another context
                     buf = NULL;
-                    rem_len = isotp_recv_net(&rx_ctx[app_id], &buf, K_FOREVER);
+                    do {
+                        rem_len =
+                            isotp_recv_net(&rx_ctx[app_id], &buf,
+                                           K_MSEC(CONFIG_ISOTP_CR_TIMEOUT));
+                    } while (rem_len == ISOTP_RECV_TIMEOUT);
                     if (rem_len < ISOTP_N_OK) {
                         LOG_ERR("ISO-TP rx error: %d", rem_len);
                         // destroy allocated buffer if it exists
