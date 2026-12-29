@@ -679,8 +679,10 @@ temperature_thread()
 {
     int64_t elapsed = 0;
     for (;;) {
-        k_timeout_t sleep_duration = {.ticks =
-                                          global_sample_period.ticks - elapsed};
+        // the sweep can take longer than the period: a negative tick count is
+        // not a short timeout (-1 is K_FOREVER), so sleep at least one tick
+        k_timeout_t sleep_duration = {
+            .ticks = MAX(global_sample_period.ticks - elapsed, 1)};
         k_sleep(sleep_duration);
 
         int64_t start = k_uptime_ticks();
